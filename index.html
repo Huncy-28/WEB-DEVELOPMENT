@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - MyShop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛍 MyShop</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="toys.html">Toys</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <center>
+    <section class="intro">
+      <h2>Welcome to MyShop!</h2>
+      <p>Find the best deals and shop your favorite items.</p>
+      <a href="accessories.html" class="btn">Shop Me</a>
+    </center>
+    </section>
+    <section class="highlights">
+      <h2>Why choose us?</h2>
+      <ul>
+        <li>✔ High Quality Products</li>
+        <li>✔ Best Price Guarantee</li>
+        <li>✔ Fast & Secure Delivery</li>
+        <li>✔ 24/7 Customer Support</li>
+        <li>✔ Easy Returns & Refunds</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 MyShop. All Rights Reserved.</p>
+  </footer>
+<script>
+  let user = localStorage.getItem("loginUser");
+  if (user) {
+    document.getElementById("user-display").innerText = "Welcome, " + user;   
+  }
+</script>
+  <script src="script.js"></script>
+</body>
+</html>

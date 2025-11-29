@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products - MyShop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+        <div id="user-display"></div>
+    <h1>🛍️ MyShop</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="accessories.html">ACCESSORIES</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="products">
+    <div class="product">
+      <img src="unicorn.png" alt="BRACELET">
+      <h2>UNICORN</h2>
+      <p>$35</p>
+      <button onclick="addToCart('UNICORN', 35)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="teddybear.png" alt="TEDDYBEAR">
+      <h2>TEDDYBEAR</h2>
+      <p>$25</p>
+      <button onclick="addToCart('TEDDYBEAR', 25)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="soft toy.png" alt="SOFT TOY">
+      <h2>SOFT TOY</h2>
+      <p>$15</p>
+      <button onclick="addToCart('LAYERED NECKLACE', 15)">Add to Cart</button>
+    </div>
+  </section>
+<script>
+  let user = localStorage.getItem("loginUser");
+  if (user) {
+    document.getElementById("user-display").innerText = "Welcome, " + user;   
+  }
+</script>
+
+  <script src="script.js"></script>
+</body>
+</html>

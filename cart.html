@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <header>
+            <div id="user-display"></div>
+        <h1>
+          🛍 MyShop
+
+        </h1>
+   <nav>
+        <a href="index.html">Home</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="toys.html">Toys</a>
+    <a href="cart.html">🛒Cart</a>
+</nav>
+    
+    </header>
+<section class="cart-container">
+
+    <h2>Your Shopping Cart</h2>
+
+ 
+    <div id="cart-items"></div>
+
+    <h3>Total: <span id="total">$0.00</span></h3>
+
+    <button class="checkout-btn">Checkout</button>
+    
+</section>
+
+<script src="script.js"></script>
+
+<script>
+  let user = localStorage.getItem("loginUser");
+  if (user) {
+    document.getElementById("user-display").innerText = "Welcome, " + user;   
+  }
+</script>
+  <script>
+    let inactivityTimer;
+
+    function resetTimer() {
+      clearTimeout(inactivityTimer);
+      // Set timeout for 1 minute (60000 ms)
+      inactivityTimer = setTimeout(logout, 60000);
+    }
+
+    function logout() {
+      alert("You have been logged out due to inactivity.");
+      // Redirect to logout page or clear session
+      window.location.href = "/logout"; 
+    }
+
+    // Listen for mouse movement
+    document.addEventListener("mousemove", resetTimer);
+
+    // Initialize timer when page loads
+    window.onload = resetTimer;
+  </script>
+
+
+</body>
+</html>

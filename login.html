@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTHORIZATION FORM</title>
+    <link rel="stylesheet" href="login.css">
+<script>
+    function validate(form){
+        var a1=form.t1.value;
+        var a2=form.pass1.value;
+       if(a1== "HUNCY" && a2 == "HUNCY"){
+        localStorage.setItem("loginUser", a1);
+        alert("Success");
+        return true;
+       }
+      else{
+        alert("Please enter correct credentials!!");
+      }
+       
+    }
+</script>    
+</head>
+<body>
+    <form name="form" action="index.html">
+        <center>
+        <h1>AUTHORIZATION Form</h1> <br><br>
+        UserName: <input type="text" name="t1" required> <br><br>
+        Password: <input type="password" name="pass1" required> <br><br>
+        <input type="submit" onclick="return validate(this.form)">
+        </center>
+      
+  <script>
+    let inactivityTimer;
+
+    function resetTimer() {
+      clearTimeout(inactivityTimer);
+      // Set timeout for 1 minute (60000 ms)
+      inactivityTimer = setTimeout(logout, 60000);
+    }
+
+    function logout() {
+      alert("You have been logged out due to inactivity.");
+      // Redirect to logout page or clear session
+      window.location.href = "/logout"; 
+    }
+
+    // Listen for mouse movement
+    document.addEventListener("mousemove", resetTimer);
+
+    // Initialize timer when page loads
+    window.onload = resetTimer;
+  </script>
+
+</body>
+</html>
